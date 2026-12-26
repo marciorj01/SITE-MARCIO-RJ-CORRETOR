@@ -4,10 +4,10 @@ export const DEFAULT_BRAND: Brand = {
   name: 'Marcio Rogério',
   tagline: 'Corretor de Imóveis',
   demoNotice: '',
-  whatsapp: '5511999999999',
+  whatsapp: '5541991080293',
   email: 'marciorogerio.corretor@gmail.com',
   professionalRegistration: 'CRECI F-59.138-F',
-  serviceLocation: 'São Paulo e Região',
+  serviceLocation: 'Curitiba, São Paulo e Serra Gaúcha',
   heroVideoUrl: '',
   heroSlides: [
     {
@@ -222,13 +222,108 @@ export const DEFAULT_ARTICLES: Article[] = [
       alt: 'Interior contemporâneo',
     },
     category: DEFAULT_CATEGORIES[0],
-    publishedAt: new Date().toISOString(),
+    publishedAt: '2026-11-10T10:00:00.000Z',
     readingTime: 5,
-    featured: true,
+    featured: false,
     format: 'article',
     content:
       '<p>Ao avaliar um imóvel de alto padrão, a localização é apenas o primeiro dos fatores determinantes. Aspectos como a iluminação natural, a ventilação cruzada, a flexibilidade da planta e a reputação da construtora exercem impacto direto sobre a qualidade de vida e a valorização do patrimônio a longo prazo.</p><p>Neste guia, analisamos as variáveis mais relevantes para quem busca segurança e exclusividade em cada negociação.</p>',
     pullquote: 'O verdadeiro luxo reside na coerência entre espaço, luz e rotina.',
+  },
+  {
+    id: 2,
+    title: 'Por que Gramado e Canela lideram a valorização do metro quadrado no Sul do Brasil',
+    slug: 'investimento-imobiliario-serra-gaucha',
+    subtitle:
+      'Guia prático sobre o crescimento de 305% no turismo internacional, projetos de R$ 1 Bilhão e métricas de rentabilidade na Serra Gaúcha.',
+    cover: {
+      url: 'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1200&q=80',
+      alt: 'Arquitetura e paisagem da Serra Gaúcha',
+    },
+    category: DEFAULT_CATEGORIES[2],
+    publishedAt: '2026-11-14T10:00:00.000Z',
+    readingTime: 6,
+    featured: true,
+    format: 'article',
+    content: `
+      <p>Sabia que o número de visitantes internacionais na Serra Gaúcha disparou <strong>305%</strong> no início de 2026, transformando a região num dos destinos de investimento imobiliário mais cobiçados do Brasil?</p>
+      
+      <p>Este guia prático explora as forças que impulsionam a valorização de Gramado e Canela, detalhando o potencial financeiro e os cuidados essenciais antes de investir.</p>
+
+      <div class="article-highlights-grid">
+        <div class="article-highlight-card">
+          <span class="highlight-number">+305%</span>
+          <span class="highlight-label">Turismo Internacional</span>
+          <p class="highlight-desc">Crescimento registrado entre janeiro e maio de 2026.</p>
+        </div>
+        <div class="article-highlight-card">
+          <span class="highlight-number">R$ 825 Mi</span>
+          <span class="highlight-label">VGV Lançado (2T)</span>
+          <p class="highlight-desc">51% concentrado em empreendimentos de luxo e superluxo.</p>
+        </div>
+        <div class="article-highlight-card">
+          <span class="highlight-number">+32,8%</span>
+          <span class="highlight-label">Vendas de Novos</span>
+          <p class="highlight-desc">Alta na procura por ativos imobiliários na região.</p>
+        </div>
+      </div>
+
+      <h2>O Motor do Mercado: Turismo de Massa e Empreendimentos de Alto Padrão</h2>
+      <p>O mercado imobiliário da Serra Gaúcha não cresce por acaso; ele é sustentado por um fluxo turístico sólido e em expansão. Em 2025, Gramado recebeu <strong>7,9 milhões de turistas</strong>, dos quais 97 mil eram estrangeiros. Esse afluxo contínuo cria uma procura constante por alojamentos e apartamentos mobiliados para short-stay.</p>
+      
+      <p>Para responder a este interesse, grandes grupos têm injetado capital significativo na região:</p>
+      <ul>
+        <li><strong>Senso Properties:</strong> plano de investimento de <strong>R$ 155 milhões</strong> em 4 projetos até 2028, focados em segunda residência e aluguel por temporada em Gramado e Canela.</li>
+        <li><strong>Complexo Sirena Gramado:</strong> investimentos previstos que ultrapassam <strong>R$ 1 bilhão</strong>, trazendo ao Brasil o primeiro <em>Club Med Exclusive Collection</em>.</li>
+      </ul>
+
+      <h2>Dinâmica Financeira: VGV de Luxo e Potencial do Aluguel por Temporada</h2>
+      <p>A escassez natural de terrenos disponíveis atua como um catalisador de valor: por haver espaço limitado para expansão geográfica, os imóveis bem localizados preservam a sua exclusividade e tendem a valorizar expressivamente a longo prazo.</p>
+
+      <div class="table-responsive">
+        <table>
+          <thead>
+            <tr>
+              <th>Tipologia</th>
+              <th>Investimento Médio</th>
+              <th>Estimativa de Rendimento Bruto/Ano</th>
+              <th>Perfil de Ocupação</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Studio / 1 Quarto</strong></td>
+              <td>R$ 480.000 – R$ 650.000</td>
+              <td><strong>R$ 50.000 / ano</strong></td>
+              <td>Casais, turismo de negócios e fins de semana</td>
+            </tr>
+            <tr>
+              <td><strong>Apartamento 2 Quartos</strong></td>
+              <td>R$ 850.000 – R$ 1.200.000</td>
+              <td><strong>R$ 75.000 / ano</strong></td>
+              <td>Famílias, férias de inverno e Natal Luz</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>Checklist de Mitigação de Risco Antes de Investir</h2>
+      <p>Embora o cenário seja extremamente promissor, o investimento imobiliário inteligente exige rigor técnico. Antes de assinar qualquer proposta, valide os 5 pontos cruciais:</p>
+      
+      <ol>
+        <li><strong>Localização Real:</strong> Meça a distância efetiva até a Avenida Borges de Medeiros e os principais atrativos gastronômicos.</li>
+        <li><strong>Governança da Região:</strong> Avalie a qualidade dos acessos viários e a infraestrutura urbana do entorno.</li>
+        <li><strong>Solidez da Incorporadora:</strong> Exija histórico comprovado de entregas no prazo e patrimônio de afetação instituído.</li>
+        <li><strong>Convenção de Condomínio:</strong> Garanta que as regras condominiais autorizam expressamente a locação de curta temporada (short-stay / Airbnb).</li>
+        <li><strong>Viabilidade Financeira:</strong> Calcule o retorno com base em taxas de ocupação conservadoras (45% a 55%), descontando taxas de administração e custos de manutenção.</li>
+      </ol>
+    `,
+    pullquote:
+      'A escassez geográfica de terrenos na Serra Gaúcha atua como uma barreira natural, blindando o patrimônio e impulsionando a valorização de ativos bem posicionados.',
+    conclusion:
+      '<p>A Serra Gaúcha consolidou-se como um polo imobiliário de alta performance. Com a devida análise jurídica e mercadológica, investir em Gramado e Canela é uma decisão que une valorização patrimonial e geração consistente de renda passiva.</p>',
+    contactPrompt:
+      'Deseja receber uma simulação financeira detalhada e conhecer os lançamentos com melhor yield em Gramado e Canela? Converse com Márcio Rogério.',
   },
 ]
 

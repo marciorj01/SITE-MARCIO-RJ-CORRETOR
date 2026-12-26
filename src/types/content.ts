@@ -158,6 +158,16 @@ export interface Article {
   order?: number | null
   format?: 'article' | 'guide' | 'report' | 'sponsored' | null
   sponsor?: string | null
+  locationBadge?: string | null
+  badgeCategory?: string | null
+  kpis?: {
+    label: string
+    value: string
+    subvalue?: string
+    icon?: string
+  }[] | null
+  downloadPdfUrl?: string | null
+  downloadPdfLabel?: string | null
   content: any
   pullquote?: string | null
   inlineImage?: Media | string | null

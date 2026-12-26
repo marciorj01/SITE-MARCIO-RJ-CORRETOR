@@ -7,11 +7,13 @@ import { BrandMark } from './brand-mark'
 import { Icon } from './icons'
 
 export const navigation = [
-  { href: '/', label: 'Home' },
+  { href: '/', label: 'Início' },
   { href: '/comprar', label: 'Comprar' },
   { href: '/investir', label: 'Investir' },
   { href: '/empreendimentos', label: 'Empreendimentos' },
-  { href: '/vender', label: 'Vender' },
+  { href: '/serras-gauchas', label: 'Serras Gaúchas' },
+  { href: '/vender', label: 'Vender/Alugar' },
+  { href: '/solucoes', label: 'Soluções' },
   { href: '/conteudo', label: 'Conteúdo' },
   { href: '/sobre', label: 'Sobre' },
 ]

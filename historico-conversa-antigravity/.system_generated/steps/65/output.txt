@@ -1,0 +1,23 @@
+Command exited with code 0.
+
+Command output:
+=== PREPARANDO DEPLOY DO EMPREENDIMENTO ATMOS POWERED BY HOUSI ===
+Enviando payload para dpaste.org...
+Dpaste URL: https://dpaste.org/G253Y/raw
+
+[OAuth] Opening browser for sign-in:
+  https://auth.hostinger.com/api/external/v1/oauth-server/authorize?client_id=01a1c743-aad6-7130-8ed4-a82792427bff&redirect_uri=http%3A%2F%2F127.0.0.1%3A60027%2Foauth%2Fcallback&state=e604f573b90e901bd6e6c47b4f5d8aca&code_challenge=sRExy4Yw0XArvgga5vbySly-8OigS_D8PgkCa5TjBLA&code_challenge_method=S256&response_type=code
+[OAuth] If the browser does not open, copy the URL above into one manually.
+
+
+=== 1. CRIANDO CRON TEMPORÁRIO ===
+Cron criado: BiEWRwVYe3
+=== 2. AGUARDANDO EXECUÇÃO DO CRON (74s) ===
+=== 3. OBTENDO LOG DE SAÍDA ===
+Output:
+ { output: '' }
+=== 4. REMOVENDO CRON TEMPORÁRIO ===
+=== 5. PURGANDO CACHE DO SITE ===
+Cache clear status: 200
+
+=== DEPLOY DO ATMOS CONCLUÍDO! ===

@@ -1,0 +1,3 @@
+1. **O que já está pronto:** Home com Vitrine 3x3 funcionando (Temple Batel, Amáz, Atlân, Sonatta, Bioma, Oás, Lummi e 2 "EM BREVE"), galeria alinhada sem cortes, filtro corrigido, menu "VENDER / ALUGAR" e páginas dedicadas publicadas.
+2. **O que falta fazer:** Cadastrar os próximos 2 empreendimentos para substituir os últimos cards "EM BREVE" e configurar/personalizar o bloco de avaliação e conteúdos futuros na página Vender/Alugar e Blog quando você decidir.
+3. **Páginas Principais (IDs/Nomes):** Início (ID 304 | `/`), Comprar (ID 228 | `/comprar/`), Empreendimentos (ID 231 | `/empreendimentos/`), Vender/Alugar (ID 415 | `/vender/`), Soluções (ID 233 | `/solucoes/`), Investir (ID 235 | `/investir/`), Sobre (ID 237 | `/sobre/`) e Blog (ID 429 | `/blog/`).

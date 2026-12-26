@@ -3,12 +3,17 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { RichText } from '@/components/rich-text'
 import { getArticleBySlug, getArticles } from '@/lib/content'
-import { ArticleCard, ArticleMeta, CategoryLabel, categoryOf } from '@/components/cards'
-import { ArticleTools } from '@/components/article-tools'
-import { Newsletter } from '@/components/forms'
-import { ContactCTA } from '@/components/contact-cta'
-import { Breadcrumbs, MediaImage, SectionHeading, container } from '@/components/ui'
+import { categoryOf } from '@/components/cards'
+import { MediaImage, container } from '@/components/ui'
 import { Icon } from '@/components/icons'
+import {
+  SinglePostBreadcrumb,
+  SinglePostHero,
+  SinglePostKpis,
+  SinglePostDownloadCta,
+  SinglePostRelatedArticles,
+  SinglePostConsultationBanner,
+} from '@/components/single-post'
 
 export const dynamicParams = true
 
@@ -19,6 +24,7 @@ export async function generateStaticParams() {
     return []
   }
 }
+
 export async function generateMetadata({
   params,
 }: {
@@ -28,7 +34,7 @@ export async function generateMetadata({
   if (!article) return { title: 'Artigo não encontrado | Marcio Rogério' }
   const cover = typeof article.cover === 'object' ? article.cover : null
   return {
-    title: `${article.title} | Conteúdo imobiliário | Marcio Rogério`,
+    title: `${article.title} | Inteligência Imobiliária | Marcio Rogério`,
     description: article.subtitle,
     openGraph: {
       type: 'article',
@@ -43,6 +49,7 @@ export async function generateMetadata({
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const article = await getArticleBySlug((await params).slug)
   if (!article) notFound()
+
   const all = await getArticles()
   const category = categoryOf(article)
   const related = all
@@ -52,169 +59,144 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         Number(categoryOf(b)?.id === category?.id) - Number(categoryOf(a)?.id === category?.id),
     )
     .slice(0, 3)
+
   const author = typeof article.author === 'object' ? article.author : null
+
   return (
-    <main id="main-content">
+    <main id="main-content" className="bg-[#FFFFFF]">
       <article>
-        <header className={`${container} pt-8 pb-10 md:pt-10 md:pb-14`}>
-          <div className="no-print">
-            <Breadcrumbs
-              items={[
-                { label: 'Perspectivas', href: '/conteudo' },
-                { label: category?.name || 'Leitura' },
-              ]}
-            />
-          </div>
-          <div className="mx-auto mt-12 max-w-[960px] md:mt-16">
-            <CategoryLabel article={article} />
-            <h1 className="mt-6 font-display text-[48px] leading-[1.05] tracking-[-.03em] md:text-[68px] lg:text-[76px]">
-              {article.title}
-            </h1>
-            <p className="mt-7 max-w-3xl text-[14px] leading-8 text-muted md:text-[16px]">
-              {article.subtitle}
-            </p>
-            <div className="mt-8 flex flex-col justify-between gap-6 border-t border-line pt-6 sm:flex-row sm:items-center">
-              <div>
-                <p className="mb-3 text-[10px] text-navy">
-                  Por {author?.name || 'Redação Marcio Rogério'}
-                </p>
-                <ArticleMeta article={article} />
-              </div>
-              <ArticleTools
-                title={article.title}
-                printable={article.format === 'guide' || article.format === 'report'}
-              />
-            </div>
-          </div>
-        </header>
-        <div className={`${container}`}>
-          <figure>
-            <div className="relative aspect-[1.15] overflow-hidden md:aspect-[2.05]">
-              <MediaImage media={article.cover} priority sizes="90vw" />
-            </div>
-            <figcaption className="mt-3 text-[9px] leading-5 text-muted">
-              Fotografia de referência ·{' '}
-              {typeof article.cover === 'object'
-                ? article.cover.alt
-                : 'Arquitetura e novas perspectivas.'}
-            </figcaption>
-          </figure>
-        </div>
-        <div className={`${container} pt-12 md:pt-16`}>
-          <div className="mx-auto grid max-w-[1020px] gap-10 lg:grid-cols-[150px_1fr] lg:gap-16">
-            <aside className="no-print hidden lg:block">
-              <div className="sticky top-32 border-t border-line pt-5">
-                <p className="text-[8px] uppercase tracking-[.18em] text-gold-dark">
+        {/* 1. BREADCRUMBS & METADATA BAR */}
+        <SinglePostBreadcrumb article={article} category={category} />
+
+        {/* 2. EDITORIAL HEADER & 16:9 HERO BANNER */}
+        <SinglePostHero article={article} />
+
+        {/* 3. EXECUTIVE KPI BOARD */}
+        <SinglePostKpis article={article} />
+
+        {/* 4. MAIN EDITORIAL CONTENT & READING EXPERIENCE */}
+        <div className="w-full bg-[#FFFFFF] py-16">
+          <div className="max-w-[1320px] mx-auto px-6 lg:px-8">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+              {/* Sticky Reading Sidebar */}
+              <aside className="no-print hidden lg:block lg:col-span-3 sticky top-28 border-t border-[#E5E2DD] pt-5">
+                <span className="text-[10px] uppercase tracking-[.2em] text-[#745A29] font-bold block mb-2">
                   Uma pausa para ler
-                </p>
-                <p className="mt-4 font-display text-2xl leading-tight">
+                </span>
+                <p className="font-display text-[26px] leading-tight text-[#102B42] font-semibold">
                   Conhecimento
                   <br />
                   também é<br />
-                  <em>patrimônio.</em>
+                  <em className="text-[#745A29]">patrimônio.</em>
                 </p>
-                <p className="mt-5 text-[9px] leading-6 text-muted">
-                  {article.readingTime} minutos para ampliar o seu olhar.
+                <p className="mt-4 text-[12px] text-[#687581] leading-relaxed">
+                  {article.readingTime || 8} minutos de leitura para ampliar sua visão estratégica de
+                  mercado.
                 </p>
-                <Link href="/conteudo" className="mt-6 inline-flex items-center gap-3 text-[9px]">
-                  <Icon name="left" className="size-3" />
-                  Voltar à revista
-                </Link>
-              </div>
-            </aside>
-            <div>
-              <RichText data={article.content} className="article-prose" />
-              {article.pullquote && (
-                <blockquote className="my-12 border-y border-champagne/55 py-9 font-display text-[35px] leading-[1.2] italic text-navy md:-ml-5 md:text-[43px]">
-                  “{article.pullquote}”
-                </blockquote>
-              )}
-              {article.inlineImage && (
-                <figure className="my-12">
-                  <div className="relative aspect-[1.45] overflow-hidden">
-                    <MediaImage
-                      media={article.inlineImage}
-                      sizes="(max-width: 1024px) 90vw, 760px"
-                    />
+
+                <div className="mt-6 pt-5 border-t border-[#E5E2DD] space-y-3">
+                  <Link
+                    href="/conteudo"
+                    className="flex items-center gap-2 text-[12px] font-semibold text-[#102B42] hover:text-[#745A29] transition-colors"
+                  >
+                    <Icon name="left" className="size-3.5" />
+                    Voltar às publicações
+                  </Link>
+
+                  <a
+                    href={`https://wa.me/5541991080293?text=${encodeURIComponent(
+                      `Olá Marcio, li o artigo "${article.title}" e gostaria de mais informações.`,
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 px-3 py-2 rounded bg-[#F6F3EE] hover:bg-[#E5E2DD] text-[11px] font-bold text-[#102B42] transition-colors border border-[#E5E2DD]"
+                  >
+                    <Icon name="whatsapp" className="size-3.5 text-[#25D366]" />
+                    Tirar dúvidas no WhatsApp
+                  </a>
+                </div>
+              </aside>
+
+              {/* Main Reading Column */}
+              <div className="lg:col-span-9 max-w-3xl">
+                {/* Article Prose Content */}
+                <RichText data={article.content} className="article-prose" />
+
+                {/* Optional Pullquote */}
+                {article.pullquote && (
+                  <blockquote className="my-12 border-y border-[#FFDB9E] py-8 font-display text-[28px] sm:text-[34px] leading-tight italic text-[#102B42]">
+                    “{article.pullquote}”
+                  </blockquote>
+                )}
+
+                {/* Optional Inline Image */}
+                {article.inlineImage && (
+                  <figure className="my-12">
+                    <div className="relative aspect-[16/10] overflow-hidden rounded-lg bg-[#F0EDE8] border border-[#E5E2DD]">
+                      <MediaImage
+                        media={article.inlineImage}
+                        sizes="(max-width: 1024px) 100vw, 760px"
+                        className="w-full h-full object-cover"
+                      />
+                    </div>
+                    <figcaption className="mt-2.5 text-[11px] text-[#687581] italic">
+                      Perspectiva complementar · Acervo Márcio Rogério Consultoria.
+                    </figcaption>
+                  </figure>
+                )}
+
+                {/* Optional Conclusion */}
+                {article.conclusion && (
+                  <div className="mt-8">
+                    <RichText data={article.conclusion} className="article-prose" />
                   </div>
-                  <figcaption className="mt-3 text-[9px] text-muted">
-                    Uma perspectiva em imagem · fotografia de referência.
-                  </figcaption>
-                </figure>
-              )}
-              {article.conclusion && (
-                <RichText data={article.conclusion} className="article-prose" />
-              )}
-              <div className="mt-12 border-t border-line pt-7">
-                <p className="text-[10px] leading-6 text-muted">
-                  Conteúdo editorial informativo. Não substitui uma análise individual do imóvel nem
-                  aconselhamento jurídico, tributário ou financeiro.
-                </p>
-              </div>
-              <div className="mt-9 flex items-start gap-5 bg-sand/60 p-6 md:p-8">
-                <div className="relative flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-navy font-display text-3xl text-champagne-light">
-                  {author?.portrait ? <MediaImage media={author.portrait} sizes="56px" /> : 'MR'}
-                </div>
-                <div>
-                  <p className="text-[8px] uppercase tracking-[.17em] text-gold-dark">
-                    Quem escreve
-                  </p>
-                  <h2 className="mt-2 font-display text-[27px]">
-                    {author?.name || 'Redação Marcio Rogério'}
-                  </h2>
-                  <p className="mt-3 text-[11px] leading-7 text-muted">
-                    {author?.bio ||
-                      'Uma perspectiva editorial sobre arquitetura, mercado imobiliário e decisões patrimoniais conscientes.'}
+                )}
+
+                {/* Legal & Editorial Disclaimer */}
+                <div className="mt-12 border-t border-[#E5E2DD] pt-6">
+                  <p className="text-[12px] leading-relaxed text-[#687581]">
+                    <strong>Aviso Legal & Editorial:</strong> As informações e estimativas
+                    apresentadas possuem caráter analítico e informativo, fundamentadas em dados
+                    históricos do setor imobiliário. Não constituem promessa de rentabilidade futura nem
+                    dispensam a auditoria jurídica e financeira individualizada de cada transação.
                   </p>
                 </div>
-              </div>
-              <div className="no-print mt-8">
-                <ArticleTools
-                  title={article.title}
-                  printable={article.format === 'guide' || article.format === 'report'}
-                />
+
+                {/* Author Credentials Box */}
+                <div className="mt-8 flex flex-col sm:flex-row items-start gap-5 bg-[#F6F3EE] p-6 sm:p-8 rounded-xl border border-[#E5E2DD]">
+                  <div className="relative flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#102B42] font-display text-2xl text-[#FFDB9E]">
+                    {author?.portrait ? <MediaImage media={author.portrait} sizes="56px" /> : 'MR'}
+                  </div>
+                  <div>
+                    <span className="text-[10px] uppercase tracking-[.18em] text-[#745A29] font-bold block">
+                      Curadoria Técnica
+                    </span>
+                    <h2 className="mt-1 font-display text-[22px] sm:text-[24px] text-[#102B42] font-bold">
+                      {author?.name || 'Márcio Rogério'}
+                    </h2>
+                    <p className="text-[11px] font-semibold text-[#745A29] uppercase tracking-wider mb-2">
+                      CRECI/RS 58.291-F • CRECI/PR 59.138-F • Avaliador Nacional CNAI
+                    </p>
+                    <p className="text-[13px] leading-relaxed text-[#43474D]">
+                      {author?.bio ||
+                        'Especialista em inteligência de mercado imobiliário, curadoria de ativos de alto padrão e estruturação de investimentos nas capitais e Serras Gaúchas.'}
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
         </div>
+
+        {/* 5. BOX DE DOWNLOAD DO ESTUDO COMPLETO & CTA PRIVATIVO */}
+        <SinglePostDownloadCta article={article} />
+
+        {/* 6. CURADORIA EDITORIAL / ARTIGOS RELACIONADOS */}
+        <SinglePostRelatedArticles articles={related} />
+
+        {/* 7. BANNER FINAL DE ATENDIMENTO IMEDIATO */}
+        <SinglePostConsultationBanner />
       </article>
-      {related.length > 0 && (
-        <section className={`${container} no-print py-20 md:py-24`}>
-          <SectionHeading
-            eyebrow="Continue a leitura"
-            title={
-              <>
-                Uma ideia leva
-                <br />
-                <em>a outra perspectiva.</em>
-              </>
-            }
-            link={{ href: '/conteudo', label: 'Voltar à revista' }}
-          />
-          <div className="grid gap-8 md:grid-cols-3">
-            {related.map((item) => (
-              <ArticleCard article={item} key={item.id} />
-            ))}
-          </div>
-        </section>
-      )}
-      <div className="no-print">
-        <Newsletter compact />
-        <ContactCTA
-          eyebrow="Do conhecimento à conversa"
-          title={
-            <>
-              Uma nova perspectiva
-              <br />
-              <em>para os seus planos.</em>
-            </>
-          }
-          text={
-            article.contactPrompt ||
-            'Quer entender como esse tema se conecta ao seu momento? Converse com a consultoria sobre seus objetivos.'
-          }
-        />
-      </div>
     </main>
   )
 }

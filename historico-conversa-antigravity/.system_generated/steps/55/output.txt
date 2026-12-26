@@ -1,0 +1,15 @@
+Command exited with code 1.
+
+Command output:
+=== PREPARANDO DEPLOY DO EMPREENDIMENTO ATMOS POWERED BY HOUSI ===
+Enviando payload para dpaste.org...
+Dpaste URL: https://dpaste.org/k7g5u/raw
+
+[OAuth] Opening browser for sign-in:
+  https://auth.hostinger.com/api/external/v1/oauth-server/authorize?client_id=01a1c743-aad6-7130-8ed4-a82792427bff&redirect_uri=http%3A%2F%2F127.0.0.1%3A54140%2Foauth%2Fcallback&state=1a3514afef43108fc95beff65220d5f3&code_challenge=9UNycNuvyRxWbXU0DIsT6bYfGZizL_Rqr2uD_obArPU&code_challenge_method=S256&response_type=code
+[OAuth] If the browser does not open, copy the URL above into one manually.
+
+ERRO: Error: Sign-in did not finish within 5 minutes. Run the sign-in again to get a new link.
+    at Timeout.<anonymous> (file:///C:/Users/marci/AppData/Local/npm-cache/_npx/4f48705995aa9bbd/node_modules/@hostinger/mcp/src/core/oauth.js:222:28)
+    at listOnTimeout (node:internal/timers:685:17)
+    at process.processTimers (node:internal/timers:618:7)

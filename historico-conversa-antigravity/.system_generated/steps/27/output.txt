@@ -1,0 +1,14 @@
+Command exited with code 0.
+
+Command output:
+
+scratch\mu-plugins\mr-home-vitrine-3x3.php:174:            'type_label'   => 'Em Breve',
+scratch\mu-plugins\mr-home-vitrine-3x3.php:175:            'badge_left'   => 'Em Breve',
+scratch\mu-plugins\mr-home-vitrine-3x3.php:177:            'title'        => 'EM BREVE',
+scratch\mu-plugins\mr-home-vitrine-3x3.php:555:                    <span class="mrh-em-breve-badge">EM BREVE</span>
+scratch\mu-plugins\mr-home-vitrine-3x3.php:1000:                                <span class="mrh-slot-badge" 
+style="background:#102b42;color:#dac8aa;">⏳ Em Breve</span>
+scratch\mu-plugins\mr-home-vitrine-3x3.php:1018:                            <option value="em_breve" <?php 
+selected($cur_st, 'em_breve'); ?>>⏳ Deixar como "EM BREVE"</option>
+
+

@@ -1,0 +1,27 @@
+Command exited with code 0.
+
+Command output:
+On branch main
+Changes not staged for commit:
+  (use "git add/rm <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   .gitignore
+	deleted:    src/app/(frontend)/.figma/make/[asset]/route.ts
+	modified:   src/app/(frontend)/conteudo/[slug]/page.tsx
+	modified:   src/app/(frontend)/styles.css
+	modified:   src/components/header.tsx
+	modified:   src/components/icons.tsx
+	modified:   src/lib/content.ts
+	modified:   src/types/content.ts
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	O QUE FAZER.MD
+	REGISTRO_MESTRE_PROJETO.md
+	src/app/(frontend)/serras-gauchas/
+	src/app/(frontend)/solucoes/
+	src/components/single-post.tsx
+
+no changes added to commit (use "git add" and/or "git commit -a")
+origin	https://github.com/marciorj01/WEB-SITE-MARCIO-ROGERIO-HOSTINGER.git (fetch)
+origin	https://github.com/marciorj01/WEB-SITE-MARCIO-ROGERIO-HOSTINGER.git (push)

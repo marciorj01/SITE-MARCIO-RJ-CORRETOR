@@ -1,0 +1,16 @@
+Created At: 2026-12-03T14:54:39-03:00
+Completed At: 2026-12-03T14:54:39-03:00
+Task: 18b8a6f9-cecb-4edc-9121-2584f7141838/task-44
+Status: RUNNING
+Log: file:///C:/Users/marci/.gemini/antigravity/brain/18b8a6f9-cecb-4edc-9121-2584f7141838/.system_generated/tasks/task-44.log
+Log output:
+=== PREPARANDO DEPLOY DO EMPREENDIMENTO ATMOS POWERED BY HOUSI ===
+Enviando payload para dpaste.org...
+Dpaste URL: https://dpaste.org/hDvXn/raw
+
+[OAuth] Opening browser for sign-in:
+  https://auth.hostinger.com/api/external/v1/oauth-server/authorize?client_id=01a1c743-aad6-7130-8ed4-a82792427bff&redirect_uri=http%3A%2F%2F127.0.0.1%3A54039%2Foauth%2Fcallback&state=bcbf5d2a23a8f124d78d72415c97acde&code_challenge=EH4otahuIMNrrWy9Ehb_rcXmsWWmweOP0yJ2TwHnod0&code_challenge_method=S256&response_type=code
+[OAuth] If the browser does not open, copy the URL above into one manually.
+
+
+Last progress: 2m44s ago

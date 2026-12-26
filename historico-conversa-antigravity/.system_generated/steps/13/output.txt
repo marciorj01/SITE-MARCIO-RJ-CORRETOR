@@ -1,0 +1,15 @@
+Command exited with code 0.
+
+Command output:
+header-nav.php
+page-blog.php
+page-comprar.php
+page-empreendimentos.php
+page-investir.php
+page-litoral.php
+page-sobre.php
+page-solucoes.php
+page-vender.php
+single-blog.php
+single-empreendimento.php
+single-imovel.php

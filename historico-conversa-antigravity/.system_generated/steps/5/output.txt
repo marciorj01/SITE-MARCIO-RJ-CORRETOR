@@ -1,0 +1,33 @@
+Command exited with code 0.
+
+Command output:
+.figma
+.next
+CLAUDE
+export-elementor
+node_modules
+public
+scratch
+src
+stitch_p_gina_comprar_m_rcio_rog_rio
+.env.example
+.gitattributes
+.gitignore
+.mise.toml
+AGENTS.md
+CLAUDE.md
+GUIA-DO-CMS.md
+netlify.toml
+next-env.d.ts
+next.config.ts
+O QUE FAZER.MD
+oxfmt.config.ts
+package-lock.json
+package.json
+pnpm-lock.yaml
+pnpm-workspace.yaml
+postcss.config.mjs
+PROJECT.md
+REGISTRO_MESTRE_PROJETO.md
+tsconfig.json
+tsconfig.tsbuildinfo
